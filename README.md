@@ -3,7 +3,7 @@
 Painel analítico dos dados da **Pesquisa Nacional de Educação na Reforma Agrária**
 (PNERA II e III — INCRA / Universidade de Brasília) sobre os cursos do **Pronera**.
 
-Converte a planilha `OFICIAL PNERA_23-09-2026.xlsx` em JSON limpo e serve um
+Converte a planilha `OFICIAL PNERA_23-12-2026.xlsx` em JSON limpo e serve um
 dashboard estático com filtros cruzados. **Não precisa de servidor, build nem
 internet** — basta abrir `index.html`.
 
@@ -44,6 +44,29 @@ colunas: `MOVIMENTO / INSTITUICAO` (um movimento só), `COMUNIDADE` e
 conversor une as três na mesma lista `demandante.nomes` que o painel já usa e
 guarda em `demandante.tipo` de qual coluna veio cada curso. Planilhas antigas,
 com a coluna única, continuam funcionando.
+
+A planilha de 23/12/2026 — a base atual — **voltou à coluna única**
+`NOME DA ORGANIZACAO DEMANDANTE`. O conversor avisa que as três colunas faltam
+(é esperado) e `demandante.tipo` sai vazio; o painel não usa esse campo. Os
+totais são os mesmos de 23/09/2026; o que mudou foi o conteúdo:
+
+- demandante revisto em 130 cursos (266 organizações distintas, eram 256) e
+  abrangência preenchida em 3;
+- o curso 494 passou de "Tecnologia em Agropecuária" (Ciências Agrárias) para
+  "Tecnologia em Agroecologia" (Agroecologia).
+
+Ela também trouxe dois vícios de digitação que o conversor passou a absorver:
+
+- **organizações separadas só por quebra de linha** dentro da célula, sem `;`.
+  Como a limpeza troca a quebra por espaço, dois nomes viravam um. Agora a
+  quebra de linha separa nomes como o `;` (demandantes e parceiras);
+- **códigos gravados como número decimal**: `41852.0` no número do instrumento,
+  `1.4548732E7` no NUP, `2015.0` no ano de fim. Inteiro com ponto ou expoente
+  volta a ser só dígitos; código só de dígitos passa intacto, zeros à esquerda
+  incluídos (`0057905`).
+
+Fica para corrigir **na planilha**: na linha 314 da aba `CURSOS GERAL`,
+"SINDICATO … DE SANTAREMç" tem um `ç` digitado no lugar do `;`.
 
 O nome do curso vem **só** da coluna `NOME PROCESSUAL DO CURSO` (D). A coluna
 `CURSO (Ocultar)` (E) está desativada e o conversor a ignora.
@@ -132,8 +155,9 @@ segue o modelo “Manual do Usuário - SIGLA DO SISTEMA.docx” do INCRA/DOT: ca
 histórico de revisões, sumário e capítulos de visão geral, acesso, filtros e
 busca, as seis abas, recursos dos cartões, mapa interativo e observações sobre
 os dados, com 17 capturas de tela do painel. As capturas mostram a base de
-23/09/2026 (587 cursos); se a interface ou os totais mudarem, o manual precisa
-ser refeito.
+23/09/2026 (587 cursos). A base de 23/12/2026 tem os mesmos totais, então os
+números do manual continuam valendo; se a interface ou os totais mudarem, ele
+precisa ser refeito.
 
 A fonte editável é `Manual do Usuário - DATAPRONERA.docx`. Ao alterá-la,
 atualize o sumário no Word (clique no sumário › Atualizar campo › Atualizar o
@@ -155,7 +179,8 @@ tools/
   build-uf-map.mjs              gera o SVG das 27 UFs a partir da malha do IBGE
   build-municipio-coords.mjs    gera os centroides dos 246 municípios (IBGE)
 data/
-  OFICIAL PNERA_23-09-2026.xlsx   planilha original (nunca é modificada)
+  OFICIAL PNERA_23-12-2026.xlsx   planilha original, base atual (nunca é modificada)
+  OFICIAL PNERA_*.xlsx            planilhas anteriores, guardadas para comparação
   pnera.json                    587 cursos normalizados
   pnera.meta.json               dicionários, coberturas e totais
   ibge-uf.geojson               malha das UFs em cache

@@ -1,7 +1,7 @@
 {
-  "fonte": "OFICIAL PNERA_23-09-2026.xlsx",
+  "fonte": "OFICIAL PNERA_23-12-2026.xlsx",
   "aba": "CURSOS GERAL",
-  "geradoEm": "2026-09-23T18:44:03.458Z",
+  "geradoEm": "2026-12-23T18:45:03.106Z",
   "totalCursos": 587,
   "periodo": {
     "anoMin": 1998,
@@ -713,7 +713,7 @@
       "total": 587
     },
     "demandante": {
-      "preenchidos": 450,
+      "preenchidos": 451,
       "total": 587
     },
     "parceiras": {

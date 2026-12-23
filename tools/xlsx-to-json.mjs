@@ -144,6 +144,21 @@ function clean(raw) {
   return s;
 }
 
+/**
+ * Codigo textual (numero do instrumento, NUP). A planilha de 23/12/2026 gravou
+ * parte deles como numero de ponto flutuante: "41852.0", "1.4548732E7". Inteiro
+ * disfarcado volta a ser so digitos; qualquer outro texto passa intacto.
+ */
+function codigo(raw) {
+  const s = clean(raw);
+  if (s == null) return null;
+  if (/^\d+(\.\d+|(\.\d+)?E\+?\d+)$/i.test(s)) {
+    const n = Number(s);
+    if (Number.isSafeInteger(n)) return String(n);
+  }
+  return s;
+}
+
 /** Numero a partir de texto tipo "1502301.0", "1.116", "42,5". */
 function num(raw) {
   const s = clean(raw);
@@ -463,13 +478,17 @@ function multi(raw, normalize = titleCase) {
   return out;
 }
 
-/** Lista de nomes separados por ";" (nao normaliza para dominio, so Title Case). */
+/**
+ * Lista de nomes separados por ";" (nao normaliza para dominio, so Title Case).
+ * A quebra de linha dentro da celula tambem separa: na planilha de 23/12/2026 ha
+ * organizacoes uma por linha, sem ";" — e clean() colapsaria a quebra em espaco,
+ * colando dois nomes num so. Por isso o corte vem antes da limpeza.
+ */
 function multiNomes(raw) {
-  const s = clean(raw);
-  if (s == null) return [];
+  if (raw == null) return [];
   const out = [];
-  for (const part of s.split(';')) {
-    const v = titleCase(part);
+  for (const part of String(raw).split(/;|\r?\n/)) {
+    const v = titleCase(clean(part));
     if (v && !out.includes(v)) out.push(v);
   }
   return out;
@@ -510,6 +529,10 @@ function periodo(raw) {
     const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
     return { texto: `${dd}/${mm}/${d.getUTCFullYear()}`, ano: d.getUTCFullYear(), mes: d.getUTCMonth() + 1 };
   }
+
+  // So o ano, as vezes gravado como numero ("2015.0" na planilha de 23/12/2026).
+  m = /^(\d{4})(\.0+)?$/.exec(s);
+  if (m) return { texto: m[1], ano: +m[1], mes: null };
 
   m = /(\d{4})/.exec(s);
   return { texto: s, ano: m ? +m[1] : null, mes: null };
@@ -585,7 +608,8 @@ const COLUNAS = [
   ['iesCodMunicipio', 'COD MUNICIPIO'],
   ['iesNatureza', 'NATUREZA DA INSTITUICAO REALIZADORA'],
   // Ate 16/09/2026 o demandante vinha numa coluna so; a partir de 23/09/2026 ela
-  // foi dividida em tres (movimento isolado, comunidade, articulacao de varios).
+  // foi dividida em tres (movimento isolado, comunidade, articulacao de varios);
+  // a de 23/12/2026 voltou a coluna unica. Os dois formatos sao aceitos.
   ['demandanteNome', 'NOME DA ORGANIZACAO DEMANDANTE'],
   ['demandanteMovimento', 'MOVIMENTO / INSTITUICAO'],
   ['demandanteComunidade', 'COMUNIDADE'],
@@ -720,10 +744,10 @@ function buildCurso(cells, index, col) {
     superintendencia: titleCase(at('superintendencia')),
 
     instrumento: normInstrumento(at('instrumento')),
-    numeroInstrumento: clean(at('numeroInstrumento')),
+    numeroInstrumento: codigo(at('numeroInstrumento')),
     vigenciaInicio: vigenciaInicio.texto,
     vigenciaFim: vigenciaFim.texto,
-    nup: clean(at('nup')),
+    nup: codigo(at('nup')),
 
     previstoInicio: previstoInicio.texto,
     previstoFim: previstoFim.texto,
