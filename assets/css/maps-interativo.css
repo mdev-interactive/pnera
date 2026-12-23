@@ -9,23 +9,6 @@
    devolve o protagonismo aos simbolos — sem trocar de provedor de tiles.
    ========================================================================== */
 
-/* ------------------------------------------------------------- na topbar --- */
-
-.topbar__back {
-  align-items: center;
-  gap: 0.3rem;
-  font-size: var(--step--1);
-  font-weight: 600;
-  color: var(--brand-deep);
-  text-decoration: none;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: var(--radius-pill);
-  padding: 0.35rem 0.75rem 0.35rem 0.55rem;
-}
-.topbar__back:hover { background: var(--brand-wash); border-color: var(--series-1); }
-.topbar__back svg { width: 14px; height: 14px; flex: 0 0 auto; }
-
 /* -------------------------------------------------------- o mapa em si ----- */
 
 .mapa {

@@ -1,0 +1,121 @@
+/* =============================================================================
+   PNERA — creditos (creditos.html)
+   Estilos exclusivos desta pagina. Tokens de theme.css; topbar, skip-link e o
+   botao "Voltar ao painel" vem de app.css. Fonte do conteudo:
+   Creditos-PRONERA.pdf (23/12/2026).
+   ========================================================================== */
+
+.creditos {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.75rem, 2vw, 1.5rem) 2.5rem;
+}
+
+.creditos__folha {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+}
+
+.creditos__kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand-deep);
+  padding-bottom: 0.625rem;
+  border-bottom: 2px solid var(--series-2);
+  margin-bottom: 1.5rem;
+}
+
+.creditos h1 {
+  font-size: clamp(1.35rem, 3.2vw, var(--step-3));
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--brand-deep);
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+.creditos h2 {
+  font-size: var(--step-2);
+  font-weight: 700;
+  color: var(--brand-deep);
+  margin: 2rem 0 0.875rem;
+}
+
+.creditos__destaque {
+  margin: 0;
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+.creditos__destaque strong { display: block; color: var(--ink); font-size: var(--step-0); }
+
+/* Cargo / pessoa: o filete dourado a esquerda repete o do documento de origem. */
+.creditos__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.875rem;
+}
+.creditos__lista li {
+  border-left: 2px solid var(--series-2);
+  padding: 0.05rem 0 0.05rem 0.75rem;
+  line-height: 1.35;
+}
+.creditos__lista strong { display: block; color: var(--ink); }
+.creditos__lista span { color: var(--ink-2); }
+
+/* Coordenacao da pesquisa em duas colunas a partir do tablet. */
+@media (min-width: 768px) {
+  .creditos__lista--2col { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+}
+
+/* Elaboracao: nome e instituicao, em colunas que se ajustam a largura. */
+.creditos__nomes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2 260px;
+  column-gap: 2rem;
+}
+.creditos__nomes li {
+  break-inside: avoid;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--grid);
+  color: var(--ink);
+}
+.creditos__nomes small {
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+  margin-left: 0.25rem;
+}
+
+.creditos__ti {
+  margin-top: 2rem;
+  padding-top: 0.25rem;
+  border-top: 2px solid var(--series-2);
+}
+.creditos__ti p { color: var(--ink-2); margin: -0.5rem 0 0.875rem; }
+
+.creditos__rodape {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+/* Impressao: a folha vira a pagina, sem cartao nem sombra. */
+@media print {
+  body { background: #fff; }
+  .creditos { max-width: none; padding: 0; }
+  .creditos__folha { border: 0; box-shadow: none; padding: 0; }
+  .creditos h2 { break-after: avoid; }
+  .creditos__lista li { break-inside: avoid; }
+}

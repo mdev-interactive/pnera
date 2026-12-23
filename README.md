@@ -16,6 +16,10 @@ Abra `index.html` no navegador (duplo clique já funciona).
 Há uma segunda página, `maps-interativo.html` — o mapa de círculos proporcionais
 por município. **Ela é a única que precisa de internet** (ver abaixo).
 
+A terceira, `creditos.html`, traz os créditos do projeto (ver
+[Créditos](#créditos-creditoshtml)). Abre pelo botão **Créditos** no cabeçalho do
+painel e pelo link no rodapé do painel e do mapa.
+
 Para regerar os dados depois de atualizar a planilha:
 
 ```bash
@@ -111,7 +115,8 @@ asset próprio é carregado com um selo de versão em `index.html`:
 ```
 
 **Sempre que alterar qualquer arquivo em `assets/css/` ou `assets/js/`,
-incremente esse número em todas as linhas com `?v=` no `index.html`.** URL nova,
+incremente esse número em todas as linhas com `?v=` no `index.html`, no
+`maps-interativo.html` e no `creditos.html`.** URL nova,
 download novo. O `assets/vendor/` fica de fora: Bootstrap e Chart.js só mudam
 quando o arquivo é substituído por outra versão.
 
@@ -142,6 +147,7 @@ dois arquivos não divergirem.
 ```
 index.html                      o painel
 maps-interativo.html            o mapa de círculos proporcionais (exige internet)
+creditos.html                   créditos do projeto (página estática, sem JS)
 Manual do Usuário - DATAPRONERA.pdf   manual do usuário (modelo INCRA/DOT)
 Manual do Usuário - DATAPRONERA.docx  o mesmo manual, editável no Word
 tools/
@@ -163,6 +169,7 @@ assets/
   css/theme.css                 tokens (paleta, tipografia, superfícies)
   css/app.css                   layout e componentes
   css/maps-interativo.css       estilos do mapa interativo (só dessa página)
+  css/creditos.css              estilos da página de créditos (só dessa página)
   js/dataset.js                 os dados embutidos (para funcionar em file://)
   js/uf-paths.js                paths SVG das UFs e os parâmetros da projeção
   js/municipio-coords.js        lat/lon e nome acentuado dos 246 municípios
@@ -286,6 +293,23 @@ O Leaflet fica vendorizado em `assets/vendor/`, como Bootstrap e Chart.js — CD
 continua fora do projeto. Os tiles do OSM passam por
 `filter: saturate(.32)` para o fundo recuar e os círculos, que são o dado,
 ficarem em primeiro plano.
+
+---
+
+## Créditos (`creditos.html`)
+
+Página estática com os créditos do projeto **Desafios do acesso, ingresso e
+permanência dos e das jovens do campo no ensino superior**, transcritos de
+`Creditos-PRONERA.pdf` (23/12/2026): coordenador do projeto, identificação
+institucional, coordenação da pesquisa, elaboração (14 nomes) e a equipe de TI
+que desenvolveu o painel. Mesmo cabeçalho do painel, com **Voltar ao painel**;
+sem dados nem JavaScript, abre sem internet e imprime como uma folha limpa
+(sem cartão nem sombra).
+
+O texto está escrito direto no HTML. Para acrescentar ou corrigir um nome,
+edite `creditos.html`; os estilos ficam em `assets/css/creditos.css`. O botão
+**Voltar ao painel** (`.topbar__back`) saiu de `maps-interativo.css` para
+`app.css`, porque agora serve às duas páginas secundárias.
 
 ---
 
